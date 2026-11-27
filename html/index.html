@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopNow - Home</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <a href="index.html" class="logo">ShopNow</a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="about.html">About</a>
+            <a href="cart.html">Cart</a>
+            <span id="auth-nav-slot"></span>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Welcome to ShopNow</h1>
+            <p class="hero-sub">
+                Discover great products at affordable prices.
+            </p>
+            <a href="products.html" class="hero-btn">Shop Now</a>
+        </section>
+
+        <section class="featured-section">
+            <h2 class="section-title">Featured Products</h2>
+            <div id="featured-products" class="product-grid">
+                <p>Loading products...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ShopNow. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/app.js"></script>
+
+    <script>
+        async function loadFeaturedProducts() {
+            const container = document.getElementById("featured-products");
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from("product")
+                    .select("*")
+                    .gt("stock", 0)
+                    .order("price", { ascending: false })
+                    .limit(4);
+
+                if (error) throw error;
+
+                container.replaceChildren();
+
+                if (!data || data.length === 0) {
+                    container.textContent = "No products available.";
+                    return;
+                }
+
+                data.forEach(product => {
+                    const card = document.createElement("div");
+                    card.className = "product";
+
+                    const name = document.createElement("h3");
+                    name.textContent = product.name;
+
+                    const price = document.createElement("p");
+                    price.textContent = `${product.price} AED`;
+
+                    const link = document.createElement("a");
+                    link.href = `product-detail.html?id=${encodeURIComponent(product.product_id)}`;
+                    link.textContent = "View Details";
+
+                    card.append(name, price, link);
+                    container.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error("Error loading featured products:", error);
+                container.textContent = "Could not load products.";
+            }
+        }
+
+        loadFeaturedProducts();
+    </script>
+
+</body>
+</html>

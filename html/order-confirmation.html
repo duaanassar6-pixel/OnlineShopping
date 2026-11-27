@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation - ShopNow</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <h1 class="logo">ShopNow</h1>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="cart.html">Cart</a>
+            <a href="about.html">About</a>
+            <span id="auth-nav-slot"></span>
+        </nav>
+    </header>
+
+    <main>
+        <h2 class="section-title">Thank You for Your Order!</h2>
+
+        <p>Order number: <span id="order-number"></span></p>
+
+        <section id="items"></section>
+
+        <h3 id="order-total"></h3>
+
+        <a href="products.html">
+            <button type="button">Continue Shopping</button>
+        </a>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 ShopNow. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/confirmation.js"></script>
+
+</body>
+</html>
