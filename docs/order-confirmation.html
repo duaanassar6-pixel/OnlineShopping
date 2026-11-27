@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shopping Cart - ShopNow</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <title>Order Confirmation - ShopNow</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
@@ -23,22 +23,17 @@
     </header>
 
     <main>
-        <h2 class="section-title">Your Shopping Cart</h2>
+        <h2 class="section-title">Thank You for Your Order!</h2>
 
-        <section id="cart-items">
-            <p>Your cart is empty.</p>
-        </section>
+        <p>Order number: <span id="order-number"></span></p>
 
-        <div class="cart-summary">
-            <h3>
-                Subtotal: AED
-                <span id="subtotal">0.00</span>
-            </h3>
+        <section id="items"></section>
 
-            <a href="checkout.html">
-                <button type="button">Proceed to Checkout</button>
-            </a>
-        </div>
+        <h3 id="order-total"></h3>
+
+        <a href="products.html">
+            <button type="button">Continue Shopping</button>
+        </a>
     </main>
 
     <footer class="site-footer">
@@ -46,7 +41,8 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="../js/app.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/confirmation.js"></script>
 
 </body>
 </html>
